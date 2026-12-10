@@ -1,0 +1,306 @@
+"""Builds Unit 3 (Health Promotion: Chapter 4 Surrounding Environment, Chapter 5 Communicable Diseases).
+
+Run:  python3 tools/build_unit03.py
+Source: Super Work-Textbook Health and PE P.6 (answer key edition), book pages 32 to 53. Teaching text in our own words.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from checks import T  # noqa: E402
+from kit import B, L, M, Q, W, X, build, sort  # noqa: E402
+
+U = "03"
+TALK = ("Talk about this with your class and T. Roy.", "คุยเรื่องนี้กับเพื่อนในห้องและครูรอย")
+
+# ------------------------------------------------------------------ CHAPTER 4
+ch4 = {
+    "id": "ch4", "title": "Chapter 4: Surrounding Environment", "short": "Environment", "pages": "Book p.32 to 40",
+    "learn": [
+        L("Welcome", "Welcome to Unit 3: Health Promotion!", "ยินดีต้อนรับสู่หน่วยที่ 3: การสร้างเสริมสุขภาพ", page="📖 p.32", lines=[
+            ("🌳 How the environment around us affects our health", "🌳 สิ่งแวดล้อมรอบตัวส่งผลต่อสุขภาพอย่างไร"),
+            ("🦠 Diseases that spread from person to person or from animals", "🦠 โรคที่ติดต่อจากคนสู่คนหรือจากสัตว์สู่คน"),
+            ("🧼 How we can protect ourselves and our community", "🧼 วิธีปกป้องตัวเองและชุมชน"),
+        ]),
+        L("Learn", "What is the environment?", "สิ่งแวดล้อมคืออะไร", page="📖 p.34", lines=[
+            ("The <b>environment</b> is everything around us.", "สิ่งแวดล้อม คือทุกสิ่งที่อยู่รอบตัวเรา"),
+            ("🌳 Some things are made by <b>nature</b>: land, water, air, trees.", "🌳 บางอย่างเกิดขึ้นเองตามธรรมชาติ เช่น ดิน น้ำ อากาศ ต้นไม้"),
+            ("🏢 Some things are made by <b>people</b>: buildings, roads, temples.", "🏢 บางอย่างมนุษย์สร้างขึ้น เช่น อาคาร ถนน วัด"),
+            ("Clean air and clean water keep us healthy, so we must protect the environment.", "อากาศและน้ำที่สะอาดทำให้เรามีสุขภาพดี เราจึงต้องปกป้องสิ่งแวดล้อม"),
+        ]),
+        L("Learn", "5 environmental problems", "ปัญหาสิ่งแวดล้อม 5 อย่าง", page="📖 p.35", table=[
+            ["Problem<br>ปัญหา", "Main causes<br>สาเหตุหลัก"],
+            ["🗑️ Garbage<br>ขยะ", "rubbish dumps near homes, throwing rubbish in the wrong place<br>ที่ทิ้งขยะใกล้บ้าน ทิ้งขยะไม่ถูกที่"],
+            ["🟫 Polluted soil<br>ดินเป็นพิษ", "too many chemicals, fertilizers and pesticides; dangerous waste buried in the ground<br>ใช้สารเคมี ปุ๋ย และยาฆ่าแมลงมากเกินไป ฝังของเสียอันตรายในดิน"],
+            ["💧 Polluted water<br>น้ำเน่าเสีย", "dirty water from homes, factories and farms; human waste in rivers<br>น้ำเสียจากบ้าน โรงงาน และไร่นา สิ่งปฏิกูลในแม่น้ำ"],
+            ["🏭 Polluted air<br>อากาศเป็นพิษ", "factory smoke, dust, burning rubbish<br>ควันจากโรงงาน ฝุ่น การเผาขยะ"],
+            ["🔊 Noise pollution<br>มลพิษทางเสียง", "machines, loud vehicles, building sites<br>เครื่องจักร ยานพาหนะเสียงดัง สถานที่ก่อสร้าง"],
+        ]),
+        L("Learn", "How these problems hurt our health", "ปัญหาเหล่านี้ทำร้ายสุขภาพอย่างไร", page="📖 p.36 to 37", lines=[
+            ("🗑️ Garbage: flies and rats spread germs to food. Flies can carry <b>cholera</b>.", "🗑️ ขยะ: แมลงวันและหนูนำเชื้อโรคมาสู่อาหาร แมลงวันนำโรคอหิวาตกโรคได้"),
+            ("🟫 Polluted soil: fruit, vegetables and meat can contain poisons such as insecticides.", "🟫 ดินเป็นพิษ: ผลไม้ ผัก และเนื้อสัตว์อาจมีสารพิษ เช่น ยาฆ่าแมลง"),
+            ("💧 Polluted water: drinking it can cause <b>diarrhea</b> and <b>dysentery</b>.", "💧 น้ำเน่าเสีย: ดื่มแล้วทำให้ท้องเสียและโรคบิด"),
+            ("🏭 Polluted air: breathing diseases, heart diseases and allergies.", "🏭 อากาศเป็นพิษ: โรคทางเดินหายใจ โรคหัวใจ และภูมิแพ้"),
+            ("🔊 Noise: ringing in the ears and deafness.", "🔊 เสียงดัง: หูอื้อและหูหนวก"),
+            ("🧠 Our mind suffers too: stress, feeling moody, annoyed or bored.", "🧠 จิตใจก็ได้รับผลกระทบ: เครียด อารมณ์เสีย หงุดหงิด หรือเบื่อหน่าย"),
+        ]),
+        L("Care", "How to prevent and solve them", "วิธีป้องกันและแก้ไข", page="📖 p.37", lines=[
+            ("🗑️ Make less rubbish: use cloth bags instead of plastic bags. Reuse, recycle and sort rubbish.", "🗑️ ลดขยะ: ใช้ถุงผ้าแทนถุงพลาสติก นำกลับมาใช้ใหม่ รีไซเคิล และคัดแยกขยะ"),
+            ("🟫 Use natural fertilizer like manure. Stop cutting and burning forests.", "🟫 ใช้ปุ๋ยธรรมชาติ เช่น ปุ๋ยคอก หยุดตัดและเผาป่า"),
+            ("💧 Clean dirty water before it goes into rivers. Never throw rubbish into water.", "💧 บำบัดน้ำเสียก่อนปล่อยลงแม่น้ำ ไม่ทิ้งขยะลงน้ำ"),
+            ("🏭 Stop burning rubbish. Plant trees: they take in carbon dioxide and give out oxygen.", "🏭 หยุดเผาขยะ ปลูกต้นไม้ เพราะต้นไม้ดูดคาร์บอนไดออกไซด์และปล่อยออกซิเจน"),
+            ("🔊 Do not make vehicles louder. Control noise in factory areas.", "🔊 ไม่ดัดแปลงยานพาหนะให้เสียงดังขึ้น ควบคุมเสียงในเขตโรงงาน"),
+        ]),
+        L("Care", "What can I do?", "ฉันทำอะไรได้บ้าง", page="📖 p.38", lines=[
+            ("Keep your home, school and community clean.", "รักษาความสะอาดบ้าน โรงเรียน และชุมชน"),
+            ("Sort rubbish into the right bins.", "คัดแยกขยะลงถังให้ถูกต้อง"),
+            ("Use paper, cloth, banana leaves and baskets instead of foam and plastic.", "ใช้กระดาษ ผ้า ใบตอง และตะกร้าแทนโฟมและพลาสติก"),
+            ("Reuse things, for example make decorations from old plastic bottles.", "นำของมาใช้ซ้ำ เช่น ทำของตกแต่งจากขวดพลาสติกเก่า"),
+            ("Save water and energy: turn off the tap and the lights.", "ประหยัดน้ำและพลังงาน: ปิดก๊อกน้ำและปิดไฟ"),
+            ("Plant trees, and do not litter or pick flowers in public places.", "ปลูกต้นไม้ ไม่ทิ้งขยะเรี่ยราด และไม่เด็ดดอกไม้ในที่สาธารณะ"),
+        ]),
+    ],
+    "words": [
+        W("environment", "สิ่งแวดล้อม", "Everything around us, made by nature or by people.", "ทุกสิ่งรอบตัวเรา ทั้งที่เกิดตามธรรมชาติและมนุษย์สร้าง", "We must protect our environment.", "เราต้องปกป้องสิ่งแวดล้อม", emoji="🌏"),
+        W("pollution", "มลพิษ", "Dirty or harmful things in the air, water or soil.", "สิ่งสกปรกหรือเป็นอันตรายในอากาศ น้ำ หรือดิน", "Air pollution makes it hard to breathe.", "มลพิษทางอากาศทำให้หายใจลำบาก", emoji="🏭"),
+        W("garbage", "ขยะ", "Things that people throw away.", "สิ่งของที่คนทิ้ง", "Put your garbage in the bin.", "ทิ้งขยะลงถัง", emoji="🗑️"),
+        W("recycle", "รีไซเคิล", "To make used things into new things.", "นำของที่ใช้แล้วมาทำเป็นของใหม่", "We recycle old paper at school.", "เรารีไซเคิลกระดาษเก่าที่โรงเรียน", pos="verb", emoji="♻️"),
+        W("reuse", "นำกลับมาใช้ซ้ำ", "To use something again.", "ใช้ของซ้ำอีกครั้ง", "Reuse your cloth bag when you go shopping.", "ใช้ถุงผ้าซ้ำเมื่อไปซื้อของ", pos="verb", emoji="🔁"),
+        W("pesticide", "ยาฆ่าแมลง", "A chemical that kills insects on farms.", "สารเคมีที่ใช้ฆ่าแมลงในไร่นา", "Wash vegetables to remove pesticides.", "ล้างผักเพื่อขจัดยาฆ่าแมลง", emoji="🧴"),
+        W("noise", "เสียงดัง", "Loud, unpleasant sound.", "เสียงดังที่ไม่น่าฟัง", "Too much noise can hurt your ears.", "เสียงดังมากเกินไปทำร้ายหูได้", emoji="🔊"),
+        W("diarrhea", "ท้องเสีย", "When you need the toilet very often and your stool is watery.", "เมื่อต้องเข้าห้องน้ำบ่อยและอุจจาระเป็นน้ำ", "Dirty water can give you diarrhea.", "น้ำสกปรกทำให้ท้องเสียได้", emoji="🚽"),
+    ],
+    "match": [
+        M("garbage", "ขยะ", "flies spread germs", "แมลงวันแพร่เชื้อโรค"),
+        M("polluted water", "น้ำเน่าเสีย", "diarrhea and dysentery", "ท้องเสียและโรคบิด"),
+        M("polluted air", "อากาศเป็นพิษ", "breathing diseases", "โรคทางเดินหายใจ"),
+        M("noise pollution", "มลพิษทางเสียง", "deafness", "หูหนวก"),
+        M("polluted soil", "ดินเป็นพิษ", "poison in vegetables", "สารพิษในผัก"),
+        M("plant trees", "ปลูกต้นไม้", "more oxygen", "ออกซิเจนเพิ่มขึ้น"),
+        M("cloth bag", "ถุงผ้า", "less plastic", "พลาสติกลดลง"),
+    ],
+    "sort": sort(("Good or bad for the environment?", "ดีหรือไม่ดีต่อสิ่งแวดล้อม"), [("🌳 Good", "ดี"), ("🏭 Bad", "ไม่ดี")], [
+        ("Sorting rubbish into bins", "คัดแยกขยะลงถัง", 0, "Sorting helps rubbish go to the right place.", "การคัดแยกทำให้ขยะไปถูกที่"),
+        ("Burning rubbish", "เผาขยะ", 1, "Burning makes toxic smoke.", "การเผาทำให้เกิดควันพิษ"),
+        ("Using a cloth bag", "ใช้ถุงผ้า", 0, "Cloth bags can be used many times.", "ถุงผ้าใช้ได้หลายครั้ง"),
+        ("Throwing rubbish into a canal", "ทิ้งขยะลงคลอง", 1, "It pollutes the water.", "ทำให้น้ำเน่าเสีย"),
+        ("Turning off the tap", "ปิดก๊อกน้ำ", 0, "It saves water.", "ช่วยประหยัดน้ำ"),
+        ("Making a motorbike exhaust louder", "ดัดแปลงท่อไอเสียมอเตอร์ไซค์ให้ดังขึ้น", 1, "It causes noise pollution.", "ทำให้เกิดมลพิษทางเสียง"),
+        ("Planting trees", "ปลูกต้นไม้", 0, "Trees give out oxygen.", "ต้นไม้ปล่อยออกซิเจน"),
+        ("Using foam food boxes every day", "ใช้กล่องโฟมใส่อาหารทุกวัน", 1, "Foam is not good for the environment.", "โฟมไม่เป็นมิตรกับสิ่งแวดล้อม"),
+    ]),
+    "quiz": [
+        Q("Which is made by nature?", "ข้อใดเกิดขึ้นตามธรรมชาติ", [("trees", "ต้นไม้"), ("roads", "ถนน"), ("buildings", "อาคาร"), ("temples", "วัด")],
+          "Trees are made by nature.", "ต้นไม้เกิดขึ้นตามธรรมชาติ"),
+        Q("Which insect can carry cholera to our food?", "แมลงใดนำโรคอหิวาตกโรคมาสู่อาหาร", [("house flies", "แมลงวันบ้าน"), ("butterflies", "ผีเสื้อ"), ("bees", "ผึ้ง"), ("ants", "มด")],
+          "House flies can carry cholera to uncovered food.", "แมลงวันบ้านนำโรคอหิวาตกโรคมาสู่อาหารที่ไม่ได้ปิด"),
+        Q("Drinking polluted water can cause…", "การดื่มน้ำเน่าเสียทำให้เกิด…", [("diarrhea", "ท้องเสีย"), ("deafness", "หูหนวก"), ("short sight", "สายตาสั้น"), ("broken bones", "กระดูกหัก")],
+          "Polluted water can cause diarrhea and dysentery.", "น้ำเน่าเสียทำให้ท้องเสียและโรคบิด"),
+        Q("Too much noise can cause…", "เสียงดังมากเกินไปทำให้เกิด…", [("deafness", "หูหนวก"), ("diarrhea", "ท้องเสีย"), ("a cold", "ไข้หวัด"), ("tooth decay", "ฟันผุ")],
+          "Too much noise can cause ringing in the ears and deafness.", "เสียงดังมากเกินไปทำให้หูอื้อและหูหนวก"),
+        Q("Polluted air mostly causes diseases of the…", "อากาศเป็นพิษทำให้เกิดโรคของ…เป็นส่วนใหญ่", [("respiratory system", "ระบบหายใจ"), ("teeth", "ฟัน"), ("hair", "เส้นผม"), ("nails", "เล็บ")],
+          "Polluted air causes diseases of the respiratory system.", "อากาศเป็นพิษทำให้เกิดโรคของระบบหายใจ"),
+        Q("Which helps make less garbage?", "ข้อใดช่วยลดขยะ", [("using cloth bags", "ใช้ถุงผ้า"), ("using more plastic bags", "ใช้ถุงพลาสติกมากขึ้น"), ("burning rubbish", "เผาขยะ"), ("buying more foam boxes", "ซื้อกล่องโฟมมากขึ้น")],
+          "Using cloth bags instead of plastic bags makes less garbage.", "การใช้ถุงผ้าแทนถุงพลาสติกช่วยลดขยะ"),
+        Q("Why should we plant trees?", "ทำไมเราควรปลูกต้นไม้", [("they give out oxygen", "ต้นไม้ปล่อยออกซิเจน"), ("they make noise", "ต้นไม้ทำให้เกิดเสียง"), ("they make smoke", "ต้นไม้ทำให้เกิดควัน"), ("they make rubbish", "ต้นไม้ทำให้เกิดขยะ")],
+          "Because they give out oxygen. Trees also take in carbon dioxide.", "เพราะต้นไม้ปล่อยออกซิเจน และยังดูดคาร์บอนไดออกไซด์ด้วย"),
+        Q("Which is natural fertilizer?", "ข้อใดเป็นปุ๋ยธรรมชาติ", [("manure", "ปุ๋ยคอก"), ("pesticide", "ยาฆ่าแมลง"), ("plastic", "พลาสติก"), ("factory smoke", "ควันจากโรงงาน")],
+          "Manure is a natural fertilizer.", "ปุ๋ยคอกเป็นปุ๋ยธรรมชาติ"),
+        Q("A noisy, dirty place can make our mind feel…", "สถานที่เสียงดังและสกปรกทำให้จิตใจรู้สึก…", [("stressed", "เครียด"), ("relaxed", "ผ่อนคลาย"), ("peaceful", "สงบ"), ("happy", "มีความสุข")],
+          "A noisy, dirty place can make us stressed and moody.", "สถานที่เสียงดังและสกปรกทำให้เครียดและอารมณ์เสีย"),
+    ],
+    "book": [
+        X(("Let's Get Started!", "มาเริ่มกันเลย"), 33, ("From the pictures, which place would you choose to live? Why?", "จากภาพ นักเรียนจะเลือกอยู่ที่ไหน เพราะอะไร"), kind="class", classNote=TALK),
+        X(("Think about it", "ลองคิดดู"), 34, ("A temple is part of the environment. Who made it?", "วัดเป็นส่วนหนึ่งของสิ่งแวดล้อม ใครสร้างขึ้น"),
+          answer=("It is made by humans (people).", "มนุษย์สร้างขึ้น"), hint=("Buildings are made by humans. Trees are made by nature.", "อาคารมนุษย์สร้างขึ้น ต้นไม้เกิดขึ้นตามธรรมชาติ")),
+        X(("Activity 1: Picture 1", "กิจกรรมที่ 1: ภาพที่ 1"), 39, ("Picture 1 (a place full of rubbish): Is it healthy? What would happen if you lived there?", "ภาพที่ 1 (สถานที่ที่มีขยะเต็ม): ดีต่อสุขภาพไหม ถ้าอยู่ที่นั่นจะเกิดอะไรขึ้น"),
+          answer=("No, it is not. You could get infected with epidemics (diseases that spread).", "ไม่ดี อาจติดโรคระบาด"), key=True),
+        X(("Activity 1: Picture 2", "กิจกรรมที่ 1: ภาพที่ 2"), 39, ("Picture 2 (a clean, green place): Is it healthy? What would happen if you lived there?", "ภาพที่ 2 (สถานที่สะอาดและร่มรื่น): ดีต่อสุขภาพไหม ถ้าอยู่ที่นั่นจะเกิดอะไรขึ้น"),
+          answer=("Yes, it is. It would help you stay healthy.", "ดี ทำให้มีสุขภาพแข็งแรง"), key=True),
+        X(("Activity 1: Picture 3", "กิจกรรมที่ 1: ภาพที่ 3"), 39, ("Picture 3 (smoky, polluted air): Is it healthy? What would happen if you lived there?", "ภาพที่ 3 (อากาศมีควันและมลพิษ): ดีต่อสุขภาพไหม ถ้าอยู่ที่นั่นจะเกิดอะไรขึ้น"),
+          answer=("No, it is not. It could cause respiratory diseases, heart (cardiovascular) diseases, etc.", "ไม่ดี อาจทำให้เกิดโรคทางเดินหายใจ โรคหัวใจและหลอดเลือด เป็นต้น"), key=True),
+        X(("Activity 1: Picture 4", "กิจกรรมที่ 1: ภาพที่ 4"), 39, ("Picture 4 (dirty, polluted water): Is it healthy? What would happen if you lived there?", "ภาพที่ 4 (น้ำสกปรกเน่าเสีย): ดีต่อสุขภาพไหม ถ้าอยู่ที่นั่นจะเกิดอะไรขึ้น"),
+          answer=("No, it is not. It could cause diseases and illnesses such as diarrhea and dysentery.", "ไม่ดี อาจทำให้เกิดโรค เช่น ท้องเสียและโรคบิด"), key=True),
+        X(("Activity 2", "กิจกรรมที่ 2"), 40, ("Choose one environmental problem. Draw a mind map of its effects on the body and the mind.", "เลือกปัญหาสิ่งแวดล้อม 1 อย่าง เขียนแผนผังความคิดแสดงผลต่อร่างกายและจิตใจ"), kind="open",
+          answer=("Example: Noise pollution. Body: ringing in the ears, deafness, headaches. Mind: stress, feeling annoyed, poor sleep.", "ตัวอย่าง: มลพิษทางเสียง ร่างกาย: หูอื้อ หูหนวก ปวดศีรษะ จิตใจ: เครียด หงุดหงิด นอนหลับไม่สนิท"),
+          hint=("Pick garbage, soil, water, air or noise. Use the Learn card \"How these problems hurt our health\".", "เลือกขยะ ดิน น้ำ อากาศ หรือเสียง ใช้บัตรเรียนรู้ \"ปัญหาเหล่านี้ทำร้ายสุขภาพอย่างไร\"")),
+    ],
+}
+
+# ------------------------------------------------------------------ CHAPTER 5
+DIS = [  # name, Thai, germ, how it spreads, signs, prevention
+    ("Cholera", "อหิวาตกโรค", ("a bacterium (Vibrio cholerae)", "แบคทีเรีย"),
+     ("dirty food or water with germs from stool", "อาหารหรือน้ำที่ปนเปื้อนเชื้อจากอุจจาระ"),
+     ("lots of watery diarrhea, vomiting, losing water, thirst, cramps", "ท้องเสียเป็นน้ำมาก อาเจียน ขาดน้ำ กระหายน้ำ ตะคริว"),
+     ("eat clean, cooked food; drink clean or boiled water; wash hands; keep toilets clean", "กินอาหารสุกสะอาด ดื่มน้ำสะอาดหรือน้ำต้มสุก ล้างมือ รักษาห้องน้ำให้สะอาด"),
+     ("Treatment: drink oral rehydration solution (ORS). If it gets worse, go to hospital.", "การรักษา: ดื่มน้ำเกลือแร่ (ORS) ถ้าอาการแย่ลงให้ไปโรงพยาบาล")),
+    ("H1N1 influenza", "ไข้หวัดใหญ่สายพันธุ์ H1N1", ("a virus with genes from pigs, birds and humans", "ไวรัสที่มียีนจากหมู นก และคน"),
+     ("coughing, sneezing, touching people or dirty objects, then touching your eyes, nose or mouth", "การไอ จาม สัมผัสผู้ป่วยหรือสิ่งของที่ปนเปื้อน แล้วมาจับตา จมูก หรือปาก"),
+     ("high fever, headache, tiredness, aching muscles, cough, sore throat, runny nose", "ไข้สูง ปวดศีรษะ อ่อนเพลีย ปวดกล้ามเนื้อ ไอ เจ็บคอ น้ำมูกไหล"),
+     ("wash hands; wear a mask; cover coughs and sneezes; don't share cups or spoons", "ล้างมือ สวมหน้ากากอนามัย ปิดปากเวลาไอจาม ไม่ใช้แก้วหรือช้อนร่วมกัน"),
+     ("Treatment: see a doctor. Paracetamol for fever. If the fever lasts over 48 hours, go to hospital.", "การรักษา: พบแพทย์ กินยาพาราเซตามอลลดไข้ ถ้าไข้นานเกิน 48 ชั่วโมงให้ไปโรงพยาบาล")),
+    ("H5N1 avian influenza (bird flu)", "ไข้หวัดนก H5N1", ("a virus from birds", "ไวรัสจากสัตว์ปีก"),
+     ("touching sick birds or their stool, nose liquid or saliva", "การสัมผัสสัตว์ปีกที่ป่วย หรืออุจจาระ น้ำมูก หรือน้ำลายของมัน"),
+     ("high fever, chills, headache, aching muscles, cough, sore throat", "ไข้สูง หนาวสั่น ปวดศีรษะ ปวดกล้ามเนื้อ ไอ เจ็บคอ"),
+     ("stay away from sick or dead birds; eat only well-cooked chicken and eggs (the virus dies above 70 °C); tell officials about sick birds", "อยู่ห่างจากสัตว์ปีกที่ป่วยหรือตาย กินไก่และไข่ที่สุกดีเท่านั้น (ไวรัสตายที่อุณหภูมิสูงกว่า 70 °C) แจ้งเจ้าหน้าที่เมื่อพบสัตว์ปีกป่วย"),
+     ("Treatment: go to hospital quickly after touching sick birds.", "การรักษา: ไปโรงพยาบาลทันทีหลังสัมผัสสัตว์ปีกที่ป่วย")),
+    ("Typhoid fever", "ไข้ไทฟอยด์", ("a bacterium (Salmonella typhi)", "แบคทีเรีย"),
+     ("food or water with germs from the stool or urine of sick people; flies on food", "อาหารหรือน้ำที่ปนเปื้อนเชื้อจากอุจจาระหรือปัสสาวะของผู้ป่วย แมลงวันตอมอาหาร"),
+     ("fever, headache, tiredness, constipation, not hungry, small red spots on the skin", "ไข้ ปวดศีรษะ อ่อนเพลีย ท้องผูก เบื่ออาหาร มีจุดแดงเล็ก ๆ บนผิวหนัง"),
+     ("eat fresh, cooked food; drink clean water; wash hands with soap; vaccination for children over 6", "กินอาหารสุกใหม่ ดื่มน้ำสะอาด ล้างมือด้วยสบู่ ฉีดวัคซีนสำหรับเด็กอายุมากกว่า 6 ปี"),
+     ("Treatment: go to hospital. Eat soft food, drink lots of water, take medicine exactly as the doctor says.", "การรักษา: ไปโรงพยาบาล กินอาหารอ่อน ดื่มน้ำมาก ๆ และกินยาตามที่แพทย์สั่ง")),
+    ("Leptospirosis", "โรคฉี่หนู", ("a bacterium (leptospira)", "แบคทีเรีย"),
+     ("the urine of rats and other animals in water or mud; germs enter through skin, cuts or dirty food", "ปัสสาวะของหนูและสัตว์อื่นในน้ำหรือโคลน เชื้อเข้าทางผิวหนัง บาดแผล หรืออาหารที่ปนเปื้อน"),
+     ("high fever, bad headache, very painful calf muscles, red eyes", "ไข้สูง ปวดศีรษะมาก ปวดน่องมาก ตาแดง"),
+     ("get rid of rats; wear rubber boots and gloves in flood water; don't swim in canals or swamps", "กำจัดหนู สวมรองเท้าบู๊ตยางและถุงมือเมื่อลุยน้ำท่วม ไม่ว่ายน้ำในคลองหรือหนอง"),
+     ("Treatment: go to the doctor quickly if the fever is high or the pain does not stop.", "การรักษา: รีบไปพบแพทย์ถ้ามีไข้สูงหรืออาการปวดไม่หาย")),
+    ("AIDS", "โรคเอดส์", ("a virus called HIV that destroys the body's defense against germs", "ไวรัสชื่อเอชไอวี ซึ่งทำลายภูมิคุ้มกันของร่างกาย"),
+     ("blood and body fluids: unprotected sex, sharing needles, mother to unborn baby", "เลือดและสารคัดหลั่ง: เพศสัมพันธ์ที่ไม่ป้องกัน ใช้เข็มฉีดยาร่วมกัน แม่สู่ลูกในครรภ์"),
+     ("tiredness, weight loss, fever again and again, many infections", "อ่อนเพลีย น้ำหนักลด มีไข้บ่อย ติดเชื้อง่าย"),
+     ("avoid other people's blood; never share needles; safe sex for adults", "หลีกเลี่ยงการสัมผัสเลือดของผู้อื่น ไม่ใช้เข็มร่วมกัน มีเพศสัมพันธ์อย่างปลอดภัยเมื่อเป็นผู้ใหญ่"),
+     ("There is no cure, but medicine helps people live longer. You CANNOT get HIV from hugging, eating together, talking or mosquito bites.", "ยังรักษาไม่หาย แต่ยาช่วยให้มีชีวิตยืนยาวขึ้น เราไม่ติดเชื้อเอชไอวีจากการกอด กินข้าวด้วยกัน พูดคุย หรือยุงกัด")),
+]
+
+
+def dcard(n, en, th, germ, spread, signs, prev, treat):
+    return L("Disease", f"{en}", th, page="📖 p.43 to 50", lines=[
+        (f"🦠 <b>Germ</b>: {germ[0]}", f"🦠 เชื้อโรค: {germ[1]}"),
+        (f"➡️ <b>How it spreads</b>: {spread[0]}", f"➡️ การติดต่อ: {spread[1]}"),
+        (f"🤒 <b>Signs</b>: {signs[0]}", f"🤒 อาการ: {signs[1]}"),
+        (f"🛡️ <b>Prevention</b>: {prev[0]}", f"🛡️ การป้องกัน: {prev[1]}"),
+        treat,
+    ])
+
+
+ch5 = {
+    "id": "ch5", "title": "Chapter 5: Communicable Diseases", "short": "Diseases", "pages": "Book p.41 to 53",
+    "learn": [
+        L("Learn", "What is a communicable disease?", "โรคติดต่อคืออะไร", page="📖 p.42", lines=[
+            ("A <b>communicable disease</b> is caused by germs. It can spread from person to person, or from animals to people.", "โรคติดต่อ เกิดจากเชื้อโรค และติดต่อจากคนสู่คนหรือจากสัตว์สู่คนได้"),
+            ("Germs travel through water, soil, food and air, and through animal and insect <b>carriers</b>.", "เชื้อโรคแพร่ผ่านน้ำ ดิน อาหาร และอากาศ และผ่านสัตว์หรือแมลงที่เป็นพาหะ"),
+            ("They get into us when we eat, breathe or touch.", "เชื้อโรคเข้าสู่ร่างกายเมื่อเรากิน หายใจ หรือสัมผัส"),
+            ("Sick people need treatment quickly, so the disease does not spread to many others.", "ผู้ป่วยต้องได้รับการรักษาอย่างรวดเร็ว โรคจะได้ไม่แพร่ไปสู่คนอื่น ๆ"),
+        ]),
+    ] + [dcard(i, *d) for i, d in enumerate(DIS)] + [
+        L("Care", "How to stop diseases spreading", "วิธีป้องกันการแพร่กระจายของโรค", page="📖 p.51", lines=[
+            ("🧼 Wash your hands before eating and after using the toilet.", "🧼 ล้างมือก่อนกินอาหารและหลังเข้าห้องน้ำ"),
+            ("🍲 Eat fresh, well-cooked food.", "🍲 กินอาหารที่สุกใหม่และปรุงสุกดี"),
+            ("🏃 Exercise and keep your body and things clean.", "🏃 ออกกำลังกาย และรักษาร่างกายและของใช้ให้สะอาด"),
+            ("🗑️ Sort rubbish into closed bins so animals cannot dig in it.", "🗑️ แยกขยะใส่ถังที่มีฝาปิด สัตว์จะได้คุ้ยไม่ได้"),
+            ("😷 If you are sick, get treatment and wear a mask so others stay safe.", "😷 ถ้าป่วยให้รักษาและสวมหน้ากากอนามัย คนอื่นจะได้ปลอดภัย"),
+            ("💉 Get your vaccinations.", "💉 รับวัคซีน"),
+            ("🐔 Tell officials if animals near your home look sick.", "🐔 แจ้งเจ้าหน้าที่ถ้าสัตว์ใกล้บ้านดูป่วย"),
+        ]),
+    ],
+    "words": [
+        W("communicable disease", "โรคติดต่อ", "A disease that can spread from one person or animal to another.", "โรคที่ติดต่อจากคนหรือสัตว์หนึ่งไปสู่อีกคนหรือสัตว์หนึ่งได้", "Flu is a communicable disease.", "ไข้หวัดใหญ่เป็นโรคติดต่อ", emoji="🦠"),
+        W("germ", "เชื้อโรค", "A tiny living thing that can make you sick, like a virus or bacterium.", "สิ่งมีชีวิตขนาดเล็กมากที่ทำให้ป่วย เช่น ไวรัสหรือแบคทีเรีย", "Wash your hands to remove germs.", "ล้างมือเพื่อกำจัดเชื้อโรค", emoji="🧫"),
+        W("virus", "ไวรัส", "A very tiny germ. Flu and HIV are viruses.", "เชื้อโรคขนาดเล็กมาก ไข้หวัดใหญ่และเอชไอวีเป็นไวรัส", "A virus causes H1N1 flu.", "ไวรัสเป็นสาเหตุของไข้หวัดใหญ่ H1N1", emoji="🦠"),
+        W("carrier", "พาหะ", "An animal or insect that carries a germ to people.", "สัตว์หรือแมลงที่นำเชื้อโรคมาสู่คน", "Mosquitoes are carriers of dengue fever.", "ยุงเป็นพาหะของโรคไข้เลือดออก", emoji="🦟"),
+        W("symptom", "อาการ", "A sign that you are sick, like a fever or cough.", "สัญญาณว่าป่วย เช่น ไข้หรือไอ", "A sore throat is a symptom of flu.", "เจ็บคอเป็นอาการของไข้หวัดใหญ่", emoji="🤒"),
+        W("vaccination", "การฉีดวัคซีน", "Medicine, often an injection, that protects you from a disease.", "ยาซึ่งมักเป็นการฉีด ที่ช่วยป้องกันโรค", "Children over 6 can have a typhoid vaccination.", "เด็กอายุมากกว่า 6 ปีฉีดวัคซีนไข้ไทฟอยด์ได้", emoji="💉"),
+        W("mask", "หน้ากากอนามัย", "A cover for your nose and mouth that stops germs.", "สิ่งที่ปิดจมูกและปากเพื่อกันเชื้อโรค", "Wear a mask when you have a cough.", "สวมหน้ากากอนามัยเมื่อไอ", emoji="😷"),
+        W("ORS", "ผงเกลือแร่ (ORS)", "Oral rehydration solution: special salty water for people with diarrhea.", "น้ำเกลือแร่สำหรับผู้ที่ท้องเสีย", "Drink ORS if you have diarrhea.", "ดื่มน้ำเกลือแร่เมื่อท้องเสีย", emoji="🥤"),
+    ],
+    "match": [
+        M("cholera", "อหิวาตกโรค", "dirty food and water", "อาหารและน้ำสกปรก"),
+        M("H1N1 influenza", "ไข้หวัดใหญ่ H1N1", "coughing and sneezing", "การไอและจาม"),
+        M("bird flu", "ไข้หวัดนก", "sick birds", "สัตว์ปีกที่ป่วย"),
+        M("leptospirosis", "โรคฉี่หนู", "rat urine in water", "ปัสสาวะหนูในน้ำ"),
+        M("dengue fever", "ไข้เลือดออก", "mosquitoes", "ยุง"),
+        M("AIDS", "โรคเอดส์", "HIV virus", "เชื้อเอชไอวี"),
+        M("typhoid fever", "ไข้ไทฟอยด์", "flies on food", "แมลงวันตอมอาหาร"),
+    ],
+    "quiz": [
+        Q("A communicable disease is caused by…", "โรคติดต่อเกิดจาก…", [("germs", "เชื้อโรค"), ("eating vegetables", "การกินผัก"), ("exercise", "การออกกำลังกาย"), ("sleeping", "การนอนหลับ")],
+          "Communicable diseases are caused by germs.", "โรคติดต่อเกิดจากเชื้อโรค"),
+        Q("How do people get cholera?", "คนติดอหิวาตกโรคได้อย่างไร", [("dirty food or water", "อาหารหรือน้ำที่สกปรก"), ("mosquito bites", "ยุงกัด"), ("cold weather", "อากาศหนาว"), ("loud noise", "เสียงดัง")],
+          "Cholera spreads through dirty food or water.", "อหิวาตกโรคติดต่อทางอาหารหรือน้ำที่สกปรก"),
+        Q("What should someone with diarrhea drink?", "ผู้ที่ท้องเสียควรดื่มอะไร", [("ORS (salty rehydration water)", "น้ำเกลือแร่ (ORS)"), ("cola", "น้ำอัดลม"), ("coffee", "กาแฟ"), ("nothing", "ไม่ดื่มอะไร")],
+          "Drink ORS, the salty rehydration water, to replace lost water.", "ดื่มน้ำเกลือแร่ ORS เพื่อชดเชยน้ำที่เสียไป"),
+        Q("Which animal spreads leptospirosis?", "สัตว์ใดแพร่โรคฉี่หนู", [("rats", "หนู"), ("cats", "แมว"), ("fish", "ปลา"), ("bees", "ผึ้ง")],
+          "Rats spread leptospirosis through their urine.", "หนูแพร่โรคฉี่หนูทางปัสสาวะ"),
+        Q("How can you protect yourself from H1N1 flu?", "จะป้องกันไข้หวัดใหญ่ H1N1 ได้อย่างไร", [("wash your hands often", "ล้างมือบ่อย ๆ"), ("share cups", "ใช้แก้วร่วมกัน"), ("cough on others", "ไอใส่คนอื่น"), ("touch your eyes", "จับตา")],
+          "Wash your hands often and wear a mask.", "ล้างมือบ่อย ๆ และสวมหน้ากากอนามัย"),
+        Q("Bird flu virus dies when food is cooked above…", "ไวรัสไข้หวัดนกตายเมื่อปรุงอาหารที่อุณหภูมิสูงกว่า…", [("70 °C", "70 °C"), ("10 °C", "10 °C"), ("30 °C", "30 °C"), ("0 °C", "0 °C")],
+          "The H5N1 virus cannot live above 70 °C, so cook chicken well.", "ไวรัส H5N1 อยู่ไม่ได้ที่อุณหภูมิสูงกว่า 70 °C จึงต้องปรุงไก่ให้สุก"),
+        Q("Which does NOT spread HIV?", "ข้อใดไม่ทำให้ติดเชื้อเอชไอวี", [("hugging", "การกอด"), ("sharing needles", "ใช้เข็มฉีดยาร่วมกัน"), ("unprotected sex", "เพศสัมพันธ์ที่ไม่ป้องกัน"), ("infected blood", "เลือดที่มีเชื้อ")],
+          "Hugging does not spread HIV, so we can live normally with people who have it.", "การกอดไม่ทำให้ติดเชื้อเอชไอวี เราจึงอยู่ร่วมกับผู้ติดเชื้อได้ตามปกติ"),
+        Q("Which insect carries dengue fever?", "แมลงใดเป็นพาหะของไข้เลือดออก", [("mosquito", "ยุง"), ("fly", "แมลงวัน"), ("ant", "มด"), ("butterfly", "ผีเสื้อ")],
+          "The mosquito carries dengue fever.", "ยุงเป็นพาหะของไข้เลือดออก"),
+        Q("Walking in flood water? Wear…", "ลุยน้ำท่วม ควรสวม…", [("rubber boots", "รองเท้าบู๊ตยาง"), ("sandals", "รองเท้าแตะ"), ("no shoes", "ไม่สวมรองเท้า"), ("socks only", "ถุงเท้าอย่างเดียว")],
+          "Wear rubber boots to stop leptospirosis germs entering your skin.", "สวมรองเท้าบู๊ตยางเพื่อกันเชื้อโรคฉี่หนูเข้าทางผิวหนัง"),
+        Q("Why cover your mouth when you sneeze?", "ทำไมต้องปิดปากเวลาจาม", [("to stop germs spreading in the air", "เพื่อไม่ให้เชื้อโรคแพร่ในอากาศ"), ("to look nice", "เพื่อให้ดูดี"), ("to stop the sneeze", "เพื่อหยุดจาม"), ("to keep warm", "เพื่อให้อบอุ่น")],
+          "We cover our mouth to stop germs spreading in the air.", "เราปิดปากเพื่อไม่ให้เชื้อโรคแพร่ในอากาศ"),
+    ],
+    "book": [
+        X(("Let's Get Started!", "มาเริ่มกันเลย"), 41, ("Which animal or insect carries each disease: dengue fever, bird flu (avian influenza), H1N1 influenza, leptospirosis?", "สัตว์หรือแมลงใดเป็นพาหะของแต่ละโรค: ไข้เลือดออก ไข้หวัดนก ไข้หวัดใหญ่ H1N1 โรคฉี่หนู"),
+          answer=("Dengue fever: mosquitoes. Bird flu: birds such as chickens. H1N1 influenza: pigs. Leptospirosis: rats.", "ไข้เลือดออก: ยุง ไข้หวัดนก: สัตว์ปีก เช่น ไก่ ไข้หวัดใหญ่ H1N1: หมู โรคฉี่หนู: หนู")),
+        X(("Activity 1: Body", "กิจกรรมที่ 1: ร่างกาย"), 52, ("What are the physical (body) effects of communicable diseases?", "โรคติดต่อมีผลต่อร่างกายอย่างไร"), kind="open",
+          answer=("They cause illnesses, problems in organs, disabilities and worse health.", "ทำให้เจ็บป่วย อวัยวะผิดปกติ พิการ และสุขภาพเสื่อมลง"), key=True),
+        X(("Activity 1: Mind", "กิจกรรมที่ 1: จิตใจ"), 52, ("What are the mental (mind) effects of communicable diseases?", "โรคติดต่อมีผลต่อจิตใจอย่างไร"), kind="open",
+          answer=("Feeling anxious, feeling ashamed after getting sexually transmitted diseases, fear of death.", "รู้สึกวิตกกังวล อับอายเมื่อติดโรคติดต่อทางเพศสัมพันธ์ กลัวตาย"), key=True),
+        X(("Activity 1: Society", "กิจกรรมที่ 1: สังคม"), 52, ("What are the social effects of communicable diseases?", "โรคติดต่อมีผลต่อสังคมอย่างไร"), kind="open",
+          answer=("Patients may have trouble living with others; in big outbreaks not everyone can get treatment; people's way of life changes; patients must take sick leave.", "ผู้ป่วยอาจอยู่ร่วมกับผู้อื่นลำบาก เมื่อโรคระบาดรุนแรงอาจรักษาได้ไม่ทั่วถึง วิถีชีวิตเปลี่ยนไป ผู้ป่วยต้องลาป่วย"), key=True),
+        X(("Activity 2: Question 1", "กิจกรรมที่ 2: ข้อ 1"), 53, ("Why is it important to wear a hygienic mask?", "การสวมหน้ากากอนามัยสำคัญอย่างไร"),
+          answer=("It stops our germs spreading to other people, and protects us from germs in the air.", "ป้องกันไม่ให้เชื้อโรคของเราแพร่ไปสู่ผู้อื่น และป้องกันเราจากเชื้อโรคในอากาศ"), key=True),
+        X(("Activity 2: Question 2", "กิจกรรมที่ 2: ข้อ 2"), 53, ("Why is it important to wash your hands before and after eating and after using the toilet?", "การล้างมือก่อนและหลังกินอาหารและหลังเข้าห้องน้ำสำคัญอย่างไร"),
+          answer=("It lowers the risk of disease, because hands can bring germs into the body through the mouth, nose and skin.", "ลดความเสี่ยงของโรค เพราะมือนำเชื้อโรคเข้าสู่ร่างกายทางปาก จมูก และผิวหนังได้"), key=True),
+        X(("Activity 2: Question 3", "กิจกรรมที่ 2: ข้อ 3"), 53, ("Why is it important to sort garbage before throwing it away?", "การคัดแยกขยะก่อนทิ้งสำคัญอย่างไร"),
+          answer=("Each kind of waste goes to the right place, and animals cannot dig in it and spread germs to people.", "ขยะแต่ละประเภทถูกกำจัดอย่างถูกวิธี และสัตว์คุ้ยไม่ได้ จึงลดการแพร่เชื้อโรคสู่คน"), key=True),
+        X(("Activity 2: Question 4", "กิจกรรมที่ 2: ข้อ 4"), 53, ("Why is it important to cover your mouth when coughing or sneezing?", "การปิดปากเวลาไอหรือจามสำคัญอย่างไร"),
+          answer=("It reduces the spread of germs in the air.", "ลดการแพร่กระจายของเชื้อโรคในอากาศ"), key=True),
+        X(("Activity 2: Question 5", "กิจกรรมที่ 2: ข้อ 5"), 53, ("Why is it important to exercise every day?", "การออกกำลังกายทุกวันสำคัญอย่างไร"),
+          answer=("It makes you healthy and makes your body's defense against infections stronger.", "ทำให้สุขภาพแข็งแรงและเสริมภูมิคุ้มกันให้ต่อสู้กับการติดเชื้อ"), key=True),
+    ],
+}
+
+S4, S5 = "Environment · Book p.34 to 38", "Diseases · Book p.42 to 51"
+bank = [
+    B("The environment is…", "สิ่งแวดล้อมคือ…", [("everything around us", "ทุกสิ่งรอบตัวเรา"), ("only trees", "ต้นไม้เท่านั้น"), ("only buildings", "อาคารเท่านั้น"), ("only animals", "สัตว์เท่านั้น")],
+      "The environment is everything around us.", "สิ่งแวดล้อมคือทุกสิ่งรอบตัวเรา", S4),
+    B("Which is made by people?", "ข้อใดมนุษย์สร้างขึ้น", [("a road", "ถนน"), ("a river", "แม่น้ำ"), ("a mountain", "ภูเขา"), ("air", "อากาศ")],
+      "A road is made by people.", "ถนนเป็นสิ่งที่มนุษย์สร้างขึ้น", S4),
+    B("Which causes air pollution?", "ข้อใดทำให้เกิดมลพิษทางอากาศ", [("burning rubbish", "การเผาขยะ"), ("planting trees", "การปลูกต้นไม้"), ("riding a bicycle", "การปั่นจักรยาน"), ("sorting rubbish", "การคัดแยกขยะ")],
+      "Burning rubbish makes toxic smoke and causes air pollution.", "การเผาขยะทำให้เกิดควันพิษและมลพิษทางอากาศ", S4),
+    B("Which causes water pollution?", "ข้อใดทำให้เกิดน้ำเน่าเสีย", [("dirty water from factories", "น้ำเสียจากโรงงาน"), ("rain", "ฝน"), ("fish", "ปลา"), ("boats with no engine", "เรือที่ไม่มีเครื่องยนต์")],
+      "Dirty water from factories pollutes rivers.", "น้ำเสียจากโรงงานทำให้แม่น้ำเน่าเสีย", S4),
+    B("Too many pesticides on farms cause…", "การใช้ยาฆ่าแมลงมากเกินไปในไร่นาทำให้เกิด…", [("polluted soil", "ดินเป็นพิษ"), ("noise pollution", "มลพิษทางเสียง"), ("clean air", "อากาศบริสุทธิ์"), ("more trees", "ต้นไม้เพิ่มขึ้น")],
+      "Too many chemicals and pesticides cause polluted soil.", "การใช้สารเคมีและยาฆ่าแมลงมากเกินไปทำให้ดินเป็นพิษ", S4),
+    B("Which helps reduce noise pollution?", "ข้อใดช่วยลดมลพิษทางเสียง", [("not making vehicles louder", "ไม่ดัดแปลงยานพาหนะให้เสียงดัง"), ("playing music very loudly", "เปิดเพลงดังมาก"), ("using more machines", "ใช้เครื่องจักรมากขึ้น"), ("honking all the time", "บีบแตรตลอดเวลา")],
+      "Not making vehicles louder helps reduce noise pollution.", "การไม่ดัดแปลงยานพาหนะให้เสียงดังช่วยลดมลพิษทางเสียง", S4),
+    B("Which is environmentally friendly?", "ข้อใดเป็นมิตรกับสิ่งแวดล้อม", [("banana leaves", "ใบตอง"), ("foam boxes", "กล่องโฟม"), ("plastic bags", "ถุงพลาสติก"), ("plastic straws", "หลอดพลาสติก")],
+      "Banana leaves are natural and environmentally friendly.", "ใบตองเป็นวัสดุธรรมชาติที่เป็นมิตรกับสิ่งแวดล้อม", S4),
+    B("Which saves energy?", "ข้อใดช่วยประหยัดพลังงาน", [("turning off unused lights", "ปิดไฟที่ไม่ได้ใช้"), ("leaving the TV on", "เปิดโทรทัศน์ทิ้งไว้"), ("leaving the tap running", "เปิดน้ำทิ้งไว้"), ("opening the fridge often", "เปิดตู้เย็นบ่อย ๆ")],
+      "Turning off unused lights saves energy.", "การปิดไฟที่ไม่ได้ใช้ช่วยประหยัดพลังงาน", S4),
+    B("Living near a big rubbish dump can give you…", "การอยู่ใกล้กองขยะขนาดใหญ่อาจทำให้…", [("diseases spread by flies and rats", "โรคที่แพร่โดยแมลงวันและหนู"), ("stronger lungs", "ปอดแข็งแรงขึ้น"), ("better hearing", "ได้ยินชัดขึ้น"), ("cleaner water", "น้ำสะอาดขึ้น")],
+      "Flies and rats from rubbish spread diseases.", "แมลงวันและหนูจากกองขยะแพร่โรค", S4),
+    B("Communicable diseases can spread from…", "โรคติดต่อแพร่ได้จาก…", [("people or animals", "คนหรือสัตว์"), ("rocks", "ก้อนหิน"), ("books", "หนังสือ"), ("the sun", "ดวงอาทิตย์")],
+      "They spread from people to people, or from animals to people.", "โรคติดต่อแพร่จากคนสู่คน หรือจากสัตว์สู่คน", S5),
+    B("A sign of cholera is…", "อาการของอหิวาตกโรคคือ…", [("lots of watery diarrhea", "ท้องเสียเป็นน้ำมาก"), ("a rash on the hands only", "ผื่นที่มือเท่านั้น"), ("a broken arm", "แขนหัก"), ("itchy eyes only", "คันตาเท่านั้น")],
+      "Cholera causes lots of watery diarrhea and vomiting.", "อหิวาตกโรคทำให้ท้องเสียเป็นน้ำมากและอาเจียน", S5),
+    B("H1N1 flu spreads by…", "ไข้หวัดใหญ่ H1N1 ติดต่อทาง…", [("coughing and sneezing", "การไอและจาม"), ("eating fruit", "การกินผลไม้"), ("sunlight", "แสงแดด"), ("reading books", "การอ่านหนังสือ")],
+      "H1N1 flu spreads by coughing, sneezing and touching.", "ไข้หวัดใหญ่ H1N1 ติดต่อทางการไอ จาม และการสัมผัส", S5),
+    B("To avoid bird flu, you should…", "เพื่อป้องกันไข้หวัดนก ควร…", [("eat only well-cooked chicken", "กินไก่ที่สุกดีเท่านั้น"), ("touch dead birds", "จับนกที่ตาย"), ("eat raw eggs", "กินไข่ดิบ"), ("keep sick birds at home", "เลี้ยงสัตว์ปีกที่ป่วยไว้ในบ้าน")],
+      "Eat only well-cooked chicken and eggs.", "กินไก่และไข่ที่สุกดีเท่านั้น", S5),
+    B("Typhoid fever comes from…", "ไข้ไทฟอยด์เกิดจาก…", [("dirty food or water", "อาหารหรือน้ำที่สกปรก"), ("cold weather", "อากาศหนาว"), ("loud noise", "เสียงดัง"), ("too much sleep", "นอนมากเกินไป")],
+      "Typhoid fever comes from dirty food or water with salmonella germs.", "ไข้ไทฟอยด์เกิดจากอาหารหรือน้ำที่สกปรกมีเชื้อซัลโมเนลลา", S5),
+    B("Leptospirosis germs can enter the body through…", "เชื้อโรคฉี่หนูเข้าสู่ร่างกายทาง…", [("cuts and soft skin in dirty water", "แผลและผิวหนังที่แช่น้ำสกปรก"), ("hair", "เส้นผม"), ("fingernails", "เล็บ"), ("teeth", "ฟัน")],
+      "Leptospirosis germs enter through cuts and soft skin in dirty water.", "เชื้อโรคฉี่หนูเข้าทางแผลและผิวหนังที่แช่น้ำสกปรก", S5),
+    B("A sign of leptospirosis is…", "อาการของโรคฉี่หนูคือ…", [("very painful calf muscles", "ปวดน่องมาก"), ("a runny nose only", "น้ำมูกไหลเท่านั้น"), ("toothache", "ปวดฟัน"), ("itchy hair", "คันหนังศีรษะ")],
+      "Leptospirosis causes very painful calf muscles and high fever.", "โรคฉี่หนูทำให้ปวดน่องมากและมีไข้สูง", S5),
+    B("HIV attacks the body's…", "เชื้อเอชไอวีทำลาย…ของร่างกาย", [("defense against germs", "ภูมิคุ้มกัน"), ("bones", "กระดูก"), ("hair", "เส้นผม"), ("teeth", "ฟัน")],
+      "HIV destroys the body's defense against germs (the immune system).", "เชื้อเอชไอวีทำลายภูมิคุ้มกันของร่างกาย", S5),
+    B("Can you get HIV from eating with someone who has it?", "กินข้าวกับผู้ติดเชื้อเอชไอวีจะติดเชื้อไหม", [("no", "ไม่ติด"), ("yes", "ติด"), ("only at night", "ติดเฉพาะตอนกลางคืน"), ("only on Mondays", "ติดเฉพาะวันจันทร์")],
+      "No. HIV does not spread by eating together, hugging or talking.", "ไม่ติด เอชไอวีไม่ติดต่อจากการกินข้าวด้วยกัน การกอด หรือการพูดคุย", S5),
+    B("Why should you wash your hands before eating?", "ทำไมต้องล้างมือก่อนกินอาหาร", [("hands can carry germs into the mouth", "มือนำเชื้อโรคเข้าปากได้"), ("to make food taste better", "ทำให้อาหารอร่อยขึ้น"), ("to cool down", "เพื่อคลายร้อน"), ("it is a game", "เป็นเกม")],
+      "Hands can carry germs into the mouth, nose and skin.", "มือนำเชื้อโรคเข้าสู่ปาก จมูก และผิวหนังได้", "Activities · Book p.53"),
+    B("Which helps your body fight infections?", "ข้อใดช่วยให้ร่างกายต่อสู้กับการติดเชื้อ", [("exercising every day", "ออกกำลังกายทุกวัน"), ("staying up all night", "นอนดึกทั้งคืน"), ("eating spoiled food", "กินอาหารบูด"), ("never washing", "ไม่ล้างมือเลย")],
+      "Exercising every day makes your immune system stronger.", "การออกกำลังกายทุกวันทำให้ภูมิคุ้มกันแข็งแรงขึ้น", "Activities · Book p.53"),
+]
+
+for en, th in {"Chapter 4: Surrounding Environment": "บทที่ 4: สิ่งแวดล้อมรอบตัว", "Environment": "สิ่งแวดล้อม",
+               "Chapter 5: Communicable Diseases": "บทที่ 5: โรคติดต่อ", "Diseases": "โรคติดต่อ", "Health Promotion": "การสร้างเสริมสุขภาพ"}.items():
+    T(en, th)
+
+build(U, "Health Promotion", "Book p.32 to 53", [ch4, ch5], bank)
