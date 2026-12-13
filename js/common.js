@@ -188,7 +188,7 @@ function askName(force) {
       <h2>Is this you? 🤔</h2>
       <p style="font-size:1.4em;font-weight:900;color:var(--title)">${esc(name)}<br><span class="small">Class ${esc(cls)}</span></p>
       <div class="btnrow"><button class="bigbtn green" id="cYes">✅ Yes, that's me</button><button class="bigbtn grey" id="cNo">❌ No</button></div></div>`;
-    wrap.querySelector("#cYes").onclick = () => { store.set("student", { name, cls, v: 2 }); wrap.remove(); renderStudentBar(); };
+    wrap.querySelector("#cYes").onclick = () => { store.set("student", { name, cls, v: 2 }); wrap.remove(); renderStudentBar(); logStudentLogin(); };
     wrap.querySelector("#cNo").onclick = drawPick;
   }
 
@@ -221,6 +221,24 @@ function askName(force) {
   CLASSES.length > 1 ? drawClass() : drawPick();
 }
 
+// Health rows share the "Scores" tab with Maths and Arts, so each Section starts with "Health".
+function tagSection(sec) {
+  const t = String(sec || "").trim();
+  return t.toLowerCase().startsWith(SECTION_TAG.toLowerCase()) ? t : (t ? `${SECTION_TAG}: ${t}` : SECTION_TAG);
+}
+const isHealthRow = r => String(r.section || "").toLowerCase().startsWith(SECTION_TAG.toLowerCase());
+
+// ---------- Activity checker: one "Login" row per visit, like the Maths and Arts sites ----------
+function logStudentLogin() {
+  const s = getStudent();
+  if (!s || s.teacher || !SHEET_URL) return;
+  try { if (sessionStorage.getItem("he_loggedIn") === "1") return; sessionStorage.setItem("he_loggedIn", "1"); } catch (e) { }
+  const body = JSON.stringify({ subject: SUBJECT, datetime: new Date().toLocaleString("en-GB"), name: s.name, cls: s.cls,
+    unit: "", section: SECTION_TAG, activity: "Login", score: 0, total: 0, time: 0 });
+  try { if (navigator.sendBeacon && navigator.sendBeacon(SHEET_URL, new Blob([body], { type: "text/plain;charset=utf-8" }))) return; } catch (e) { }
+  try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }); } catch (e) { }
+}
+
 // ---------- Scores ----------
 // Every result is saved in the browser first, then sent to the Google Sheet.
 // If sending fails, it stays in the queue and is tried again next time.
@@ -231,7 +249,7 @@ function saveScore(r) {
     subject: SUBJECT,
     datetime: new Date().toLocaleString("en-GB"),
     name: s.name, cls: s.cls,
-    unit: r.unit, section: r.section, activity: r.activity,
+    unit: r.unit, section: tagSection(r.section), activity: r.activity,
     score: r.score, total: r.total, time: r.time
   };
   const history = store.get("scoreHistory", []);
@@ -264,7 +282,7 @@ async function flushScores() {
 }
 
 window.addEventListener("online", flushScores);
-document.addEventListener("DOMContentLoaded", () => { flushScores(); });
+document.addEventListener("DOMContentLoaded", () => { flushScores(); logStudentLogin(); });
 
 // ---------- Speech (browser voice, nothing is recorded or stored) ----------
 let VOICE = null;

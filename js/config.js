@@ -2,11 +2,14 @@
 //  SITE SETTINGS  (T. Roy: this is the only file you edit)
 // ============================================================
 
-// The same Google Apps Script web app link as the maths and English sites.
+// The same Google Apps Script web app link as the Maths, Arts and English sites.
 // Leave it empty ("") and scores are only saved in the browser.
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwVtMPLi4H1VjIQ4dFfTXrE6Pg900o2RGuvnM8ijyLJJeFtSkepXLhJdVzUA8olowu9/exec";
 
-const SUBJECT = "Health";            // Health scores go to the "Health Scores" tab (Apps Script code v7)
+const SUBJECT = "Health";
+// Health rows go to the same "Scores" tab as Maths and Arts. Every Health row has a Section
+// that starts with "Health", so T. Roy can tell them apart in the activity checker.
+const SECTION_TAG = "Health";
 const CLASSES = ["6/1"];
 const CLASS = CLASSES[0];
 

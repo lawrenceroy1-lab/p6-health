@@ -15,7 +15,9 @@ async function loadRows() {
       const r = await fetch(`${SHEET_URL}?action=leaderboard&subject=${SUBJECT}`, { cache: "no-cache" });
       const data = await r.json();
       LIVE = true;
-      return data.rows || [];
+      // the sheet also holds Maths tests (units 7 to 14 and Review): keep only Health units
+      const ids = UNITS.map(u => unitKey(u.id));
+      return (data.rows || []).filter(r => ids.includes(unitKey(r.unit)));
     } catch (e) { /* fall back to this device */ }
   }
   LIVE = false;
